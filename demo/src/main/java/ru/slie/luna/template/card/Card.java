@@ -1,10 +1,9 @@
 package ru.slie.luna.template.card;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import org.jspecify.annotations.Nullable;
 import ru.slie.luna.template.db.CardEntity;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 public class Card {
     private final CardEntity entity;
@@ -33,8 +32,7 @@ public class Card {
         return CardState.fromString(entity.getState());
     }
 
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    public LocalDateTime getCreated() {
+    public Instant getCreated() {
         return entity.getCreated();
     }
 

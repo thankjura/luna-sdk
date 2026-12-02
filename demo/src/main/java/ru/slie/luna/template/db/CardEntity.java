@@ -5,14 +5,14 @@ import jakarta.persistence.Table;
 import ru.slie.luna.regolith.ActiveDocEntity;
 import ru.slie.luna.template.card.CardState;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Entity
 @Table(name = "cards")
 public class CardEntity extends ActiveDocEntity {
     private String value;
     private String state;
-    private LocalDateTime created;
+    private Instant created;
 
     // empty constructor required for morphia
     public CardEntity() {}
@@ -20,7 +20,7 @@ public class CardEntity extends ActiveDocEntity {
     public CardEntity(String value) {
         this.value = value;
         this.state = CardState.Open.getState();
-        this.created = LocalDateTime.now();
+        this.created = Instant.now();
     }
 
     public String getValue() {
@@ -31,11 +31,11 @@ public class CardEntity extends ActiveDocEntity {
         this.value = value;
     }
 
-    public LocalDateTime getCreated() {
+    public Instant getCreated() {
         return created;
     }
 
-    public void setCreated(LocalDateTime created) {
+    public void setCreated(Instant created) {
         this.created = created;
     }
 

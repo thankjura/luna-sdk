@@ -2,7 +2,7 @@
 declare module 'luna' {
   import type { ComponentOptionsMixin, ComputedRef, DefineComponent, InjectionKey, PublicProps, Ref, SlotsType } from 'vue';
   import type { LocationQueryRaw, RouteLocationRaw } from 'vue-router';
-  import type { AxiosResponse } from 'axios';
+  import type { AxiosProgressEvent, AxiosResponse } from 'axios';
   import type { SortableEvent } from 'sortablejs';
   import type { Emitter } from 'mitt';
 
@@ -338,6 +338,7 @@ declare module 'luna' {
       offset?: { x: number; y: number; }
       group?: string
       options: DropDownGroupOption[] | OptionsGetterSync | OptionsGetterAsync
+      cacheKey?: string
       layerClass?: string
     },
     {
@@ -365,6 +366,7 @@ declare module 'luna' {
       offset?: { x: number; y: number; }
       group?: string
       options: DropDownGroupOption[] | OptionsGetterSync | OptionsGetterAsync
+      cacheKey?: string
       layerClass?: string
     }>,
     {},
@@ -606,6 +608,8 @@ declare module 'luna' {
   >;
   export const IconSelector: DefineComponent<
     {
+      canUpload?: boolean
+      uploadFn?: (files: FileList, onProgress: (event: AxiosProgressEvent) => void) => Promise<unknown>
       type: IconType
       modelValue?: string
     },
@@ -621,6 +625,8 @@ declare module 'luna' {
     'update:modelValue',
     PublicProps,
     Readonly<{
+      canUpload?: boolean
+      uploadFn?: (files: FileList, onProgress: (event: AxiosProgressEvent) => void) => Promise<unknown>
       type: IconType
       modelValue?: string
       'onUpdate:modelValue'?: (value: string) => any
@@ -1318,7 +1324,7 @@ declare module 'luna' {
   export const $i18n: typeof BundleI18N;
   export const $notify: NotifyComponentInterface;
   export const $bus: Emitter<BusEvents>;
-  export const RouteNames: { readonly home: "home"; readonly dashboard: "dashboard"; readonly navigator: "navigator"; readonly bulkAction: "bulkAction"; readonly bulkActionProgress: "bulkActionProgress"; readonly projects: "projects"; readonly project: { readonly root: "projectRoot"; readonly project: "project"; readonly summary: "projectSummary"; readonly issues: "projectIssues"; readonly activity: "projectActivity"; readonly reports: "projectReports"; readonly settings: { readonly root: "projectSettingsRoot"; readonly settings: "projectSettings"; readonly summary: "projectSettingsSummary"; readonly details: "projectSettingsDetails"; readonly schemas: "projectSettingsSchemas"; readonly users: "projectSettingsUsers"; readonly permissions: "projectSettingsPermissions"; readonly issueTypes: "projectSettingsIssueTypes"; readonly notifications: "projectSettingsNotifications"; readonly priorities: "projectSettingsPriorities"; readonly indexing: "projectSettingsIndexing"; readonly calendar: "projectSettingsCalendar"; readonly delete: "projectSettingsDelete" } }; readonly login: "login"; readonly logout: "logout"; readonly profile: "profile"; readonly searchFilters: "searchFilters"; readonly issue: "issue"; readonly agile: { readonly boards: "agileBoards"; readonly view: "agileBoardView"; readonly backlog: "agileBoardBacklog"; readonly reports: "agileBoardReports"; readonly settings: "agileBoardSettings" }; readonly admin: { readonly admin: "admin"; readonly users: { readonly users: "adminUsers"; readonly list: "adminUserList"; readonly user: "adminUser"; readonly roles: "adminUserRoles" }; readonly groups: "adminGroups"; readonly issueTypes: "adminIssueTypes"; readonly issueTypeSchemas: "adminIssueTypeSchemas"; readonly priorities: "adminPriorities"; readonly prioritySchemas: "adminPrioritySchemas"; readonly statuses: "adminStatuses"; readonly workflows: "adminWorkflows"; readonly workflowSchemas: "adminWorkflowSchemas"; readonly projects: "adminProjects"; readonly archivedProjects: "adminArchivedProjects"; readonly projectRoles: "adminProjectRoles"; readonly workCalendars: "adminWorkCalendars"; readonly customFields: "adminCustomFields"; readonly screens: "adminScreens"; readonly screenSchemas: "adminScreenSchemas"; readonly issueTypeScreenSchemas: "adminIssueTypeScreenSchemas"; readonly permissionSchemas: "adminPermissionSchemas"; readonly outgoingMailServers: "adminOutgoingMailServers"; readonly outgoingMailQueue: "adminOutgoingMailQueue"; readonly incomingMailServers: "adminIncomingMailServers"; readonly messageHandlers: "adminMessageHandlers"; readonly notificationSchemas: "adminNotificationSchemas"; readonly themes: "adminThemes"; readonly fieldLayouts: "adminFieldLayouts"; readonly fieldLayoutSchemas: "adminFieldLayoutSchemas"; readonly globalPermissions: "adminGlobalPermissions"; readonly properties: "adminProperties"; readonly systemInfo: "adminSystemInfo"; readonly plugins: "adminPlugins"; readonly scheduler: "adminScheduler"; readonly issueLinkTypes: "adminIssueLinkTypes"; readonly directories: "adminDirectories"; readonly indexing: "adminIndexing"; readonly backup: "adminBackup"; readonly projectImport: "adminProjectImport"; readonly logging: "adminLogging"; readonly ranking: "adminRanking"; readonly docs: "adminDocs"; readonly license: "adminLicense"; readonly icons: "adminIcons"; readonly eventTypes: "adminEventTypes"; readonly mailTester: "adminMailTester"; readonly cluster: "adminCluster" }; readonly maintenance: "maintenance" };
+  export const RouteNames: { readonly home: "home"; readonly dashboard: "dashboard"; readonly navigator: "navigator"; readonly bulkAction: "bulkAction"; readonly bulkActionProgress: "bulkActionProgress"; readonly projects: "projects"; readonly project: { readonly root: "projectRoot"; readonly project: "project"; readonly summary: "projectSummary"; readonly issues: "projectIssues"; readonly activity: "projectActivity"; readonly reports: "projectReports"; readonly settings: { readonly root: "projectSettingsRoot"; readonly settings: "projectSettings"; readonly summary: "projectSettingsSummary"; readonly details: "projectSettingsDetails"; readonly users: "projectSettingsUsers"; readonly permissions: "projectSettingsPermissions"; readonly issueTypes: "projectSettingsIssueTypes"; readonly notifications: "projectSettingsNotifications"; readonly priorities: "projectSettingsPriorities"; readonly indexing: "projectSettingsIndexing"; readonly calendar: "projectSettingsCalendar"; readonly delete: "projectSettingsDelete" } }; readonly login: "login"; readonly logout: "logout"; readonly profile: "profile"; readonly searchFilters: "searchFilters"; readonly issue: "issue"; readonly agile: { readonly boards: "agileBoards"; readonly view: "agileBoardView"; readonly backlog: "agileBoardBacklog"; readonly reports: "agileBoardReports"; readonly settings: "agileBoardSettings" }; readonly admin: { readonly admin: "admin"; readonly users: { readonly users: "adminUsers"; readonly list: "adminUserList"; readonly user: "adminUser"; readonly roles: "adminUserRoles" }; readonly groups: "adminGroups"; readonly issueTypes: "adminIssueTypes"; readonly issueTypeSchemas: "adminIssueTypeSchemas"; readonly priorities: "adminPriorities"; readonly prioritySchemas: "adminPrioritySchemas"; readonly statuses: "adminStatuses"; readonly workflows: "adminWorkflows"; readonly workflowSchemas: "adminWorkflowSchemas"; readonly projects: "adminProjects"; readonly archivedProjects: "adminArchivedProjects"; readonly projectRoles: "adminProjectRoles"; readonly workCalendars: "adminWorkCalendars"; readonly customFields: "adminCustomFields"; readonly screens: "adminScreens"; readonly screenSchemas: "adminScreenSchemas"; readonly issueTypeScreenSchemas: "adminIssueTypeScreenSchemas"; readonly permissionSchemas: "adminPermissionSchemas"; readonly outgoingMailServers: "adminOutgoingMailServers"; readonly outgoingMailQueue: "adminOutgoingMailQueue"; readonly incomingMailServers: "adminIncomingMailServers"; readonly messageHandlers: "adminMessageHandlers"; readonly notificationSchemas: "adminNotificationSchemas"; readonly themes: "adminThemes"; readonly fieldLayouts: "adminFieldLayouts"; readonly fieldLayoutSchemas: "adminFieldLayoutSchemas"; readonly globalPermissions: "adminGlobalPermissions"; readonly tokens: "adminTokens"; readonly properties: "adminProperties"; readonly systemInfo: "adminSystemInfo"; readonly plugins: "adminPlugins"; readonly scheduler: "adminScheduler"; readonly issueLinkTypes: "adminIssueLinkTypes"; readonly directories: "adminDirectories"; readonly indexing: "adminIndexing"; readonly backup: "adminBackup"; readonly projectImport: "adminProjectImport"; readonly logging: "adminLogging"; readonly ranking: "adminRanking"; readonly docs: "adminDocs"; readonly license: "adminLicense"; readonly icons: "adminIcons"; readonly eventTypes: "adminEventTypes"; readonly mailTester: "adminMailTester"; readonly cluster: "adminCluster" }; readonly restDocs: "restDocs"; readonly mcpDocs: "mcpDocs"; readonly maintenance: "maintenance" };
   export const Injections: { issueKey: InjectionKey<Ref<string, string>>; selectedIssues: InjectionKey<ComputedRef<Array<IssueDto>>>; project: InjectionKey<Ref<ProjectInfoDto, ProjectInfoDto>>; board: InjectionKey<Ref<BoardDto, BoardDto>>; workflowAction: InjectionKey<Ref<WorkflowActionDto, WorkflowActionDto>>; workflowFuncType: InjectionKey<Ref<WorkflowFunctionType, WorkflowFunctionType>>; workflowActionFunc: InjectionKey<Ref<WorkflowFunctionDescriptorDto, WorkflowFunctionDescriptorDto>>; };
   export const projectService: ProjectService;
   export const issueTypeService: IssueTypeService;
@@ -1568,9 +1574,6 @@ declare module 'luna' {
       viewComponents?: Array<string>,
       navigatorComponents?: Array<string>,
       optionsComponent?: string,
-      searcherKey: string
-      searcherName: string,
-      valid: boolean,
   }
   export interface IssueFieldInfoDto {
       id: keyof IssueDto,
@@ -1584,7 +1587,8 @@ declare module 'luna' {
   export interface IssueFieldInfoTypeDto extends IssueFieldInfoDto {
       fieldTypeKey: string,
       fieldTypeName: string,
-      searcherName: string,
+      searcherKey: string | null,
+      searcherName: string | null,
       valid: boolean,
   }
   export interface IssueFieldResolvedDto extends IssueFieldDto {
@@ -1710,6 +1714,7 @@ declare module 'luna' {
       iconPath?: string,
       assignStrategy: AssignStrategy,
       canAdmin: boolean,
+      missingRequiredSchemas?: boolean,
   }
   export interface ProjectInfoDto extends ProjectValueDto {
       description?: string,
@@ -1915,6 +1920,9 @@ declare module 'luna' {
       name: string,
       lastName: string,
       locale: string,
+      timeZone?: string | null,
+      effectiveTimeZone?: string,
+      defaultTimeZone?: string,
       dashboardId: number,
       external: boolean,
   }
@@ -1979,6 +1987,7 @@ declare module 'luna' {
   }
   export interface WorkflowSchemaValueDto {
       id: number,
+      originalId: number | null,
       name: string,
       description: string|null,
       workflowIds: Array<number>,
@@ -2003,6 +2012,7 @@ declare module 'luna' {
   export type AssignStrategy = typeof AssignStrategy[keyof typeof AssignStrategy];
   export type BoardType = 'kanban'|'scrum';
   export type BusEvents = {
+      'dropdown.cache.invalidate': {location: string},
       'issue.updated': {issue: IssueDto, fields?: Array<string>, initiator?: string},
       'issue.created': {issue: IssueDto, initiator?: string},
       'issue.deleted': {issue: IssueDto},
