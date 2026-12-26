@@ -21,6 +21,9 @@ public class MonitorRest {
     @GetMapping({"", "/"})
     public QuickReloadState state() {
         Optional<QuickReloadWatcher> watcher = quickReloadService.getWatcher();
-        return watcher.map(quickReloadWatcher -> new QuickReloadState(quickReloadWatcher.getWatchDirectory())).orElseGet(() -> new QuickReloadState(null));
+        return watcher
+                .filter(QuickReloadWatcher::isRunning)
+                .map(quickReloadWatcher -> new QuickReloadState(quickReloadWatcher.getWatchDirectory()))
+                .orElseGet(() -> new QuickReloadState(null));
     }
 }

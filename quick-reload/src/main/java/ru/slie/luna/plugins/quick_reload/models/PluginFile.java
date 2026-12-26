@@ -8,15 +8,14 @@ import java.nio.file.Path;
 public record PluginFile(String pluginName, ComparableVersion version, boolean withDeps, Path path) implements Comparable<PluginFile> {
     public static int compare(PluginFile a, PluginFile b) {
         int out = a.version.compareTo(b.version);
-        if (out == 0) {
-            if (a.withDeps) {
-                return 1;
-            } else if (b.withDeps) {
-                return -1;
-            }
+        if (out != 0) {
+            return out;
         }
-
-        return out;
+        int deps = Boolean.compare(a.withDeps, b.withDeps);
+        if (deps != 0) {
+            return deps;
+        }
+        return a.path.getFileName().toString().compareTo(b.path.getFileName().toString());
     }
 
     @Override

@@ -1,9 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/thankjura/luna-schemas/refs/heads/master/luna-plugin.schema.json?v12
 
 key: ${project.groupId}.${project.artifactId} # Resolved from pom.xml
-name: ${project.name}
+name:
+  en: "${project.name}"
+  ru: "Демо-плагин"
 version: ${project.version}
-description: "${project.description}"
+description:
+  en: "${project.description}"
+  ru: "Пример плагина для Luna SDK с демонстрацией страниц, REST API и меню"
 vendor:
   name: ${project.organization.name}
   url: ${project.organization.url}
@@ -33,12 +37,27 @@ activeDocs:
   - ru.slie.luna.template.db.CardEntity
 webSections:
   - key: TodoAdminSideBarSection
-    name: Demo admin side bar section
+    name:
+      en: "Demo admin side bar section"
+      ru: "Демо-секция в администрировании"
+    description:
+      en: "Adds a sample section to the administration sidebar"
+      ru: "Добавляет демонстрационную секцию в боковое меню администрирования"
     className: ru.slie.luna.template.web.DemoAdminSideBarSection
 webItems:
   - key: DemoAdminWebItem
-    name: Demo web item
+    name:
+      en: "Demo web item"
+      ru: "Демо-страница"
+    description:
+      en: "Opens the example demo page in administration"
+      ru: "Открывает демонстрационную страницу в разделе администрирования"
     className: ru.slie.luna.template.web.DemoAdminWebItem
   - key: TodoAdminWebItem
-    name: Todo web item
+    name:
+      en: "Todo web item"
+      ru: "Список задач (Todo)"
+    description:
+      en: "Opens the example Todo page backed by ActiveDocs"
+      ru: "Открывает пример страницы со списком задач на базе ActiveDocs"
     className: ru.slie.luna.template.web.TodoAdminWebItem
